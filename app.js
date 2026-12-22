@@ -185,8 +185,21 @@ async function generateWithAI(e) {
       body: JSON.stringify({ notes: notes, count: count })
     });
 
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Failed to generate questions");
+    const rawText = await response.text();
+    if (!rawText) {
+      throw new Error("Empty response from server (Status " + response.status + ")");
+    }
+
+    let data;
+    try {
+      data = JSON.parse(rawText);
+    } catch (parseErr) {
+      throw new Error("Server returned non-JSON (Status " + response.status + "): " + rawText.slice(0, 120));
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to generate questions (Status " + response.status + ")");
+    }
 
     if (customDeck) {
       currentDeckName = customDeck;
@@ -206,5 +219,6 @@ async function generateWithAI(e) {
     btn.disabled = false;
   }
 }
+
 
 startQuiz();
