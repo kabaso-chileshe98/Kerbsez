@@ -1,16 +1,18 @@
 exports.handler = async function (event) {
   if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: "Method Not Allowed" };
+    return { statusCode: 405, body: JSON.stringify({ error: "Method Not Allowed" }) };
   }
 
   try {
-    const { notes, count } = JSON.parse(event.body);
+    const body = JSON.parse(event.body || "{}");
+    const notes = (body.notes || "").slice(0, 8000);
+    const count = body.count || 5;
     const apiKey = process.env.GROQ_API_KEY;
 
     if (!apiKey) {
       return {
         statusCode: 500,
-        body: JSON.stringify({ error: "Server API key is not configured in Netlify." })
+        body: JSON.stringify({ error: "GROQ_API_KEY is missing in Netlify Environment Variables." })
       };
     }
 
@@ -35,26 +37,34 @@ exports.handler = async function (event) {
       })
     });
 
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.error ? data.error.message : "Groq API request failed");
+    const rawApiText = await response.text();
+    if (!rawApiText) {
+      throw new Error("Empty response from AI server. Try selecting 5 questions.");
     }
 
-    let rawText = data.choices[0].message.content
+    const data = JSON.parse(rawApiText);
+    if (!response.ok) {
+      throw new Error(data.error ? data.error.message : "Groq API error " + response.status);
+    }
+
+    let rawText = (data.choices[0].message.content || "")
       .trim()
       .replace(/^```json/i, "")
       .replace(/^```/, "")
       .replace(/```$/, "")
       .trim();
 
+    const parsedQuestions = JSON.parse(rawText);
+
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: rawText
+      body: JSON.stringify(parsedQuestions)
     };
   } catch (err) {
     return {
       statusCode: 500,
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ error: err.message })
     };
   }
