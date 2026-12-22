@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kabaso Study Hub — AI Flashcards &amp; Quiz</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background-color: #f4f6f9; color: #222; }
+    header { background-color: #990000; color: white; text-align: center; padding: 25px 15px; }
+    header h1 { margin: 0 0 8px 0; font-size: 26px; }
+    header p { margin: 0; opacity: 0.9; }
+
+    /* Deck Bar */
+    .deck-bar {
+      background-color: #222;
+      color: white;
+      padding: 12px 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #444;
+    }
+    .deck-bar label { font-weight: bold; font-size: 14px; }
+    .deck-bar select {
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: none;
+      font-weight: bold;
+      min-width: 180px;
+    }
+    .deck-btn {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+    }
+    .deck-new { background-color: #28a745; }
+    .deck-new:hover { background-color: #218838; }
+    .deck-del { background-color: #dc3545; }
+    .deck-del:hover { background-color: #c82333; }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      background-color: #111;
+      gap: 10px;
+      padding: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      color: white;
+      border: 2px solid transparent;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .tab-btn.active { background-color: #990000; border-color: white; }
+
+    .container { max-width: 750px; margin: 25px auto; padding: 0 15px 50px 15px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .flashcard-box {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 40px 25px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      border-top: 6px solid #990000;
+      transition: transform 0.2s;
+    }
+    .flashcard-box:hover { transform: scale(1.01); }
+    .card-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #990000; font-weight: bold; margin-bottom: 12px; }
+    .card-text { font-size: 22px; font-weight: bold; line-height: 1.4; }
+    .card-hint { margin-top: 18px; font-size: 13px; color: #666; }
+    .card-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
+
+    .btn { background-color: #990000; color: white; border: none; padding: 10px 18px; font-size: 15px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+    .btn:hover:not(:disabled) { background-color: #770000; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary { background-color: #333; }
+    .btn-secondary:hover { background-color: #111; }
+
+    .quiz-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+    .quiz-progress { font-size: 14px; color: #555; margin-bottom: 10px; font-weight: bold; }
+    .quiz-question { font-size: 20px; margin-bottom: 20px; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn { text-align: left; padding: 12px 15px; font-size: 16px; background-color: #f8f9fa; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+    .option-btn:hover:not(:disabled) { border-color: #990000; background-color: #fff5f5; }
+    .option-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; font-weight: bold; }
+    .option-btn.wrong { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+    .score-box { text-align: center; padding: 20px; }
+    .score-big { font-size: 42px; color: #990000; font-weight: bold; margin: 10px 0; }
+
+    .add-form { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; gap: 12px; }
+    .add-form input, .add-form select, .add-form textarea { padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; font-family: Arial, sans-serif; }
+    .add-form label { font-weight: bold; font-size: 14px; }
+    .upload-box { border: 2px dashed #990000; background-color: #fff5f5; padding: 15px; border-radius: 8px; text-align: center; }
+    .upload-box input[type="file"] { border: none; background: transparent; padding: 5px; width: 100%; }
+    .ai-status { font-size: 14px; font-weight: bold; color: #990000; margin-top: 5px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Kabaso Study Hub</h1>
+    <p>AI-Powered Flashcards &amp; Multiple-Choice Quiz Maker</p>
+  </header>
+
+  <div class="deck-bar">
+    <label for="deck-select">Current Deck:</label>
+    <select id="deck-select" onchange="switchDeck(this.value)"></select>
+    <button class="deck-btn deck-new" onclick="createNewDeck()">+ New Deck</button>
+    <button class="deck-btn deck-del" onclick="deleteCurrentDeck()">Delete Deck</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('quiz', this)">Take Quiz</button>
+    <button class="tab-btn" onclick="switchTab('flashcards', this)">Flashcards</button>
+    <button class="tab-btn" onclick="switchTab('ai', this)">&#10024; Generate with AI</button>
+    <button class="tab-btn" onclick="switchTab('create', this)">+ Add Manual</button>
+  </div>
+
+  <div class="container">
+
+    <div id="quiz" class="section active">
+      <div class="quiz-card" id="quiz-container"></div>
+    </div>
+
+    <div id="flashcards" class="section">
+      <div class="flashcard-box" onclick="flipCard()">
+        <div class="card-label" id="card-side-label">Question</div>
+        <div class="card-text" id="card-text">Loading...</div>
+        <div class="card-hint">(Click card to flip)</div>
+      </div>
+      <div class="card-controls">
+        <button class="btn btn-secondary" onclick="prevCard()">&larr; Previous</button>
+        <span id="card-counter" style="font-weight: bold;">1 / 4</span>
+        <button class="btn" onclick="nextCard()">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div id="ai" class="section">
+      <form class="add-form" onsubmit="generateWithAI(event)">
+        <h2 style="margin-top: 0;">&#10024; Generate Questions from Class Notes</h2>
+        <p style="margin: 0; font-size: 14px; color: #555;">Upload a PDF/Word file or paste lecture notes to save a new study deck automatically.</p>
+
+
+        <label>Deck / Subject Name (Optional — creates or updates that deck)</label>
+        <input type="text" id="ai-deck-name" placeholder="e.g., Grade 12 Physics — Momentum" />
+
+        <label>How many questions?</label>
+        <select id="num-questions">
+          <option value="5">5 Questions</option>
+          <option value="10" selected>10 Questions</option>
+          <option value="12">12 Questions</option>
+          <option value="20">20 Questions</option>
+        </select>
+
+        <label>Save Mode</label>
+        <select id="deck-mode">
+          <option value="replace">Replace questions in this deck</option>
+          <option value="append">Add to existing questions in this deck</option>
+        </select>
+
+        <label>Upload Study Document (.pdf, .docx, or .txt)</label>
+        <div class="upload-box">
+          <input type="file" id="doc-upload" accept=".pdf,.docx,.txt" onchange="handleFileUpload(event)" />
+          <div id="file-status" style="font-size: 13px; color: #555; margin-top: 5px;">Choose a PDF, Word (.docx), or Text file to extract notes automatically</div>
+        </div>
+
+        <label>Or Paste / Edit Extracted Notes</label>
+        <textarea id="study-notes" rows="7" placeholder="Your uploaded document text will appear here—or paste notes manually..." required></textarea>
+
+        <button type="submit" class="btn" id="ai-btn">&#10024; Generate Flashcards &amp; Quiz</button>
+        <div class="ai-status" id="ai-status"></div>
+      </form>
+    </div>
+
+    <div id="create" class="section">
+      <form class="add-form" onsubmit="addCustomQuestion(event)">
+        <h2 style="margin-top: 0;">Add Question to Current Deck</h2>
+        <label>Question</label>
+        <input type="text" id="new-q" placeholder="e.g., What is the powerhouse of the cell?" required />
+        <label>Option A</label>
+        <input type="text" id="opt-0" placeholder="First choice" required />
+        <label>Option B</label>
+        <input type="text" id="opt-1" placeholder="Second choice" required />
+        <label>Option C</label>
+        <input type="text" id="opt-2" placeholder="Third choice" required />
+        <label>Option D</label>
+        <input type="text" id="opt-3" placeholder="Fourth choice" required />
+        <label>Correct Answer</label>
+        <select id="correct-opt">
+          <option value="0">Option A</option>
+          <option value="1">Option B</option>
+          <option value="2">Option C</option>
+          <option value="3">Option D</option>
+        </select>
+        <button type="submit" class="btn">Save to Current Deck</button>
+      </form>
+    </div>
+
+  </div>
+  <script src="decks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
