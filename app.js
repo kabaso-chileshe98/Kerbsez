@@ -154,7 +154,14 @@ async function handleFileUpload(e) {
 
     extractedText = extractedText.trim();
     if (!extractedText) throw new Error("No readable text found in this file.");
+        window.fullExtractedText = extractedText;
     if (extractedText.length > 12000) {
+      fileStatus.textContent = "Loaded full document (" + extractedText.length + " characters) from " + file.name + ". Ready!";
+      notesBox.value = extractedText.slice(0, 12000);
+    } else {
+      fileStatus.textContent = "Successfully extracted text from " + file.name + "!";
+      notesBox.value = extractedText;
+    }
       extractedText = extractedText.slice(0, 12000);
       fileStatus.textContent = "Loaded first 12,000 characters from " + file.name + ". Ready!";
     } else {
