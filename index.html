@@ -1,162 +1,223 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kabaso Study Hub — AI Flashcards &amp; Quiz</title>
-  <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; background-color: #f4f6f9; color: #222; }
-    header { background-color: #990000; color: white; text-align: center; padding: 25px 15px; }
-    header h1 { margin: 0 0 8px 0; font-size: 26px; }
-    header p { margin: 0; opacity: 0.9; }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Website</title>
 
-    .deck-bar { background-color: #222; color: white; padding: 12px 15px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #444; }
-    .deck-bar label { font-weight: bold; font-size: 14px; }
-    .deck-bar select { padding: 8px 12px; font-size: 14px; border-radius: 6px; border: none; font-weight: bold; min-width: 180px; }
-    .deck-btn { padding: 8px 12px; font-size: 13px; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; color: white; }
-    .deck-new { background-color: #28a745; }
-    .deck-del { background-color: #dc3545; }
+<style>
+html {
+  scroll-behavior: smooth;
+}
 
-    .tabs { display: flex; justify-content: center; background-color: #111; gap: 10px; padding: 12px; flex-wrap: wrap; }
-    .tab-btn { background: transparent; color: white; border: 2px solid transparent; padding: 8px 16px; font-size: 15px; font-weight: bold; cursor: pointer; border-radius: 6px; }
-    .tab-btn.active { background-color: #990000; border-color: white; }
+body {
+  background-color: #990000;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
 
-    .container { max-width: 750px; margin: 25px auto; padding: 0 15px 50px 15px; }
-    .section { display: none; }
-    .section.active { display: block; }
+h1 {
+  color: white;
+  text-align: center;
+  padding: 20px 10px 10px 10px;
+}
 
-    .flashcard-box { background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); padding: 40px 25px; text-align: center; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; border-top: 6px solid #990000; }
-    .card-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #990000; font-weight: bold; margin-bottom: 12px; }
-    .card-text { font-size: 22px; font-weight: bold; line-height: 1.4; }
-    .card-hint { margin-top: 18px; font-size: 13px; color: #666; }
-    .card-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
+h2 {
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 5px;
+  margin-top: 30px;
+}
 
-    .btn { background-color: #990000; color: white; border: none; padding: 10px 18px; font-size: 15px; font-weight: bold; border-radius: 6px; cursor: pointer; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-secondary { background-color: #333; }
+p, li {
+  color: white;
+  line-height: 1.6;
+}
 
-    .quiz-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
-    .quiz-progress { font-size: 14px; color: #555; margin-bottom: 10px; font-weight: bold; }
-    .quiz-question { font-size: 20px; margin-bottom: 20px; }
-    .options-list { display: flex; flex-direction: column; gap: 10px; }
-    .option-btn { text-align: left; padding: 12px 15px; font-size: 16px; background-color: #f8f9fa; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; }
-    .option-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; font-weight: bold; }
-    .option-btn.wrong { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+nav {
+  background-color: black;
+  padding: 12px;
+  text-align: center;
+}
 
-    .score-box { text-align: center; padding: 20px; }
-    .score-big { font-size: 42px; color: #990000; font-weight: bold; margin: 10px 0; }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+  font-weight: bold;
+  display: inline-block;
+}
 
-    .add-form { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; gap: 12px; }
-    .add-form input, .add-form select, .add-form textarea { padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; font-family: Arial, sans-serif; }
-    .add-form label { font-weight: bold; font-size: 14px; }
-    .upload-box { border: 2px dashed #990000; background-color: #fff5f5; padding: 15px; border-radius: 8px; text-align: center; }
-    .upload-box input[type="file"] { border: none; background: transparent; padding: 5px; width: 100%; }
-    .ai-status { font-size: 14px; font-weight: bold; color: #990000; margin-top: 5px; }
-  </style>
+nav a:hover {
+  color: yellow;
+}
+
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 20px 40px 20px;
+}
+
+.about-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.profile-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+}
+
+.project-card {
+  background-color: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+.project-card h3 {
+  color: yellow;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.project-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background-color: black;
+  color: white;
+  border: 2px solid white;
+  padding: 10px 16px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.project-btn:hover {
+  background-color: yellow;
+  color: black;
+  border-color: yellow;
+}
+
+.contact-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+}
+
+.contact-form label {
+  color: white;
+  font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+
+.contact-form button {
+  background-color: black;
+  color: white;
+  border: 2px solid white;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background-color: yellow;
+  color: black;
+  border-color: yellow;
+}
+</style>
+
 </head>
+
 <body>
 
-  <header>
-    <h1>Kabaso Study Hub</h1>
-    <p>AI-Powered Flashcards &amp; Multiple-Choice Quiz Maker</p>
-  </header>
+<h1>WELCOME TO MY PERSONAL WEBSITE</h1>
 
-  <div class="deck-bar">
-    <label for="deck-select">Current Deck:</label>
-    <select id="deck-select" onchange="switchDeck(this.value)"></select>
-    <button class="deck-btn deck-new" onclick="createNewDeck()">+ New Deck</button>
-    <button class="deck-btn deck-del" onclick="deleteCurrentDeck()">Delete Deck</button>
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT ME</a>
+  <a href="#education">EDUCATION</a>
+  <a href="#hobbies">HOBBIES</a>
+  <a href="#skills">SKILLS</a>
+  <a href="#projects">PROJECTS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<div class="container">
+
+  <h2 id="home">Home</h2>
+  <p>Hello! Welcome to my personal website.</p>
+
+  <h2 id="about">About Me</h2>
+  <div class="about-section">
+    <img src="profile.jpg" alt="Kabaso Chileshe" class="profile-pic">
+    <p>My name is Kabaso Chileshe. I am a student who enjoys learning new things.</p>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('quiz', this)">Take Quiz</button>
-    <button class="tab-btn" onclick="switchTab('flashcards', this)">Flashcards</button>
-    <button class="tab-btn" onclick="switchTab('ai', this)">&#10024; Generate with AI</button>
-    <button class="tab-btn" onclick="switchTab('create', this)">+ Add Manual</button>
+  <h2 id="education">Education</h2>
+  <p>I am currently pursuing my education and developing my knowledge and skills.</p>
+
+  <h2 id="hobbies">My Hobbies</h2>
+  <ul>
+    <li>Reading</li>
+    <li>Studying</li>
+    <li>Listening to music</li>
+    <li>Learning new things</li>
+  </ul>
+
+  <h2 id="skills">My Skills</h2>
+  <ul>
+    <li>Communication</li>
+    <li>Computer skills</li>
+    <li>Teamwork and collaboration</li>
+  </ul>
+
+  <h2 id="projects">My Projects</h2>
+  <div class="project-card">
+    <h3>Kabaso Study Hub (AI Flashcards &amp; Quiz App)</h3>
+    <p>An interactive web app that turns PDFs, Word documents, and class notes into AI-generated multiple-choice quizzes and flashcards.</p>
+    <a href="https://workers.dev" target="_blank" class="project-btn">Open Study Hub &rarr;</a>
   </div>
 
-  <div class="container">
-    <div id="quiz" class="section active">
-      <div class="quiz-card" id="quiz-container"></div>
-    </div>
+  <h2 id="contact">Contact Me</h2>
+  <p>Email: <a href="mailto:kabasochileshe98@gmail.com" style="color: yellow;">kabasochileshe98@gmail.com</a></p>
+  <p>Phone number: <a href="tel:0778533330" style="color: yellow;">0778533330</a></p>
 
-    <div id="flashcards" class="section">
-      <div class="flashcard-box" onclick="flipCard()">
-        <div class="card-label" id="card-side-label">Question</div>
-        <div class="card-text" id="card-text">Loading...</div>
-        <div class="card-hint">(Click card to flip)</div>
-      </div>
-      <div class="card-controls">
-        <button class="btn btn-secondary" onclick="prevCard()">&larr; Previous</button>
-        <span id="card-counter" style="font-weight: bold;">1 / 4</span>
-        <button class="btn" onclick="nextCard()">Next &rarr;</button>
-      </div>
-    </div>
+  <form name="contact" method="POST" data-netlify="true" class="contact-form">
+    <input type="hidden" name="form-name" value="contact" />
 
-    <div id="ai" class="section">
-      <form class="add-form" onsubmit="generateWithAI(event)">
-        <h2 style="margin-top: 0;">&#10024; Generate Questions from Class Notes or Topic</h2>
-        <label>Deck / Subject Name (Optional)</label>
-        <input type="text" id="ai-deck-name" placeholder="e.g., Grade 12 Biology" />
+    <label for="name">Your Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
 
-        <label>Specific Topic to Focus On (Optional)</label>
-        <input type="text" id="ai-topic" placeholder="e.g., Osmosis, Chemical Bonding, or Zambian Independence" />
+    <label for="email">Your Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
 
-        <label>How many questions?</label>
-        <select id="num-questions">
-          <option value="3">3 Questions</option>
-          <option value="5" selected>5 Questions</option>
-          <option value="8">8 Questions</option>
-          <option value="10">10 Questions</option>
-        </select>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
 
-        <label>Save Mode</label>
-        <select id="deck-mode">
-          <option value="replace">Replace questions in this deck</option>
-          <option value="append">Add to existing questions in this deck</option>
-        </select>
+    <button type="submit">Send Message</button>
+  </form>
 
-        <label>Upload Study Document (.pdf, .docx, or .txt)</label>
-        <div class="upload-box">
-          <input type="file" id="doc-upload" accept=".pdf,.docx,.txt" onchange="handleFileUpload(event)" />
-          <div id="file-status" style="font-size: 13px; color: #555; margin-top: 5px;">Choose a PDF, Word (.docx), or Text file</div>
-        </div>
+</div>
 
-        <label>Or Paste / Edit Extracted Notes (Optional if you entered a Specific Topic)</label>
-        <textarea id="study-notes" rows="6" placeholder="Your uploaded document text will appear here—or leave blank if you typed a Specific Topic above..."></textarea>
-
-        <button type="submit" class="btn" id="ai-btn">&#10024; Generate Flashcards &amp; Quiz</button>
-        <div class="ai-status" id="ai-status"></div>
-      </form>
-    </div>
-
-    <div id="create" class="section">
-      <form class="add-form" onsubmit="addCustomQuestion(event)">
-        <h2 style="margin-top: 0;">Add Question to Current Deck</h2>
-        <label>Question</label>
-        <input type="text" id="new-q" placeholder="e.g., What is the powerhouse of the cell?" required />
-        <label>Option A</label>
-        <input type="text" id="opt-0" placeholder="First choice" required />
-        <label>Option B</label>
-        <input type="text" id="opt-1" placeholder="Second choice" required />
-        <label>Option C</label>
-        <input type="text" id="opt-2" placeholder="Third choice" required />
-        <label>Option D</label>
-        <input type="text" id="opt-3" placeholder="Fourth choice" required />
-        <label>Correct Answer</label>
-        <select id="correct-opt">
-          <option value="0">Option A</option>
-          <option value="1">Option B</option>
-          <option value="2">Option C</option>
-          <option value="3">Option D</option>
-        </select>
-        <button type="submit" class="btn">Save to Current Deck</button>
-      </form>
-    </div>
-  </div>
-
-  <script src="decks.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>
