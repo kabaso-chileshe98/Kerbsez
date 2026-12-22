@@ -179,7 +179,7 @@ async function generateWithAI(e) {
   statusEl.textContent = "Generating " + count + " questions from your notes...";
 
   try {
-    const response = await fetch("/.netlify/functions/generate", {
+    const response = await fetch("/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ notes: notes, count: count })
