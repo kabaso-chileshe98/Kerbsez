@@ -31,7 +31,7 @@ exports.handler = async function (event) {
         "Authorization": "Bearer " + apiKey
       },
       body: JSON.stringify({
-        model: "openai/gpt-oss-120b",
+        model: "llama-3.1-8b-instant",
         messages: [{ role: "user", content: prompt }],
         temperature: 0.3
       })
