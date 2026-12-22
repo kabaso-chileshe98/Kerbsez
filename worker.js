@@ -16,12 +16,12 @@ export default {
           });
         }
 
-const prompt =
-  "Create " + count + " self-contained multiple-choice study questions based ONLY on the notes below. " +
-  "IMPORTANT: Do NOT write questions that refer to a diagram, graph, figure, or image (like 'Section AB' or 'in the figure above') because images are not shown to the student. " +
-  "Return ONLY a valid JSON array with no markdown formatting or extra text. " +
-  'Format: [{"question": "...", "options": ["A", "B", "C", "D"], "correct": 0}] ' +
-  "where 'correct' is the index (0, 1, 2, or 3) of the right option.\n\nNotes:\n" + notes;
+        const prompt =
+          "Create " + count + " self-contained multiple-choice study questions based ONLY on the notes below. " +
+          "IMPORTANT: Do NOT write questions that refer to a diagram, graph, table, figure, or image (such as 'Section AB', 'in the figure above', or 'from the graph') because images are not shown to the student. Every question must be completely understandable from text alone. " +
+          "Return ONLY a valid JSON array with no markdown formatting or extra text. " +
+          'Format: [{"question": "...", "options": ["A", "B", "C", "D"], "correct": 0}] ' +
+          "where 'correct' is the index (0, 1, 2, or 3) of the right option.\n\nNotes:\n" + notes;
 
         const groqUrl = ["https://", "api.", "groq.", "com/openai/v1/chat/completions"].join("");
 
