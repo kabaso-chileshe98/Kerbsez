@@ -31,7 +31,7 @@ export default {
             "Authorization": "Bearer " + apiKey
           },
           body: JSON.stringify({
-            model: "llama-3.1-8b-instant",
+            model: "openai/gpt-oss-120b",
             messages: [{ role: "user", content: prompt }],
             temperature: 0.3
           })
