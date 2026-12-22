@@ -175,21 +175,36 @@ async function handleFileUpload(e) {
 
 async function generateWithAI(e) {
   e.preventDefault();
-  const notes = document.getElementById("study-notes").value.trim();
+  let notes = document.getElementById("study-notes").value.trim();
+  const topic = document.getElementById("ai-topic").value.trim();
   const count = document.getElementById("num-questions").value;
   const mode = document.getElementById("deck-mode").value;
   const customDeck = document.getElementById("ai-deck-name").value.trim();
   const statusEl = document.getElementById("ai-status");
   const btn = document.getElementById("ai-btn");
 
+  if (!notes && !topic) {
+    statusEl.textContent = "Please upload/paste notes OR enter a specific topic!";
+    return;
+  }
+
+  // If a full PDF was uploaded and a topic is given, jump to where that topic appears
+  if (window.fullExtractedText && topic) {
+    const idx = window.fullExtractedText.toLowerCase().indexOf(topic.toLowerCase());
+    if (idx !== -1) {
+      const start = Math.max(0, idx - 500);
+      notes = window.fullExtractedText.slice(start, start + 6000);
+    }
+  }
+
   btn.disabled = true;
-  statusEl.textContent = "Generating " + count + " questions from your notes...";
+  statusEl.textContent = "Generating " + count + " questions" + (topic ? " on " + topic : "") + "...";
 
   try {
     const response = await fetch("/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ notes: notes, count: count })
+      body: JSON.stringify({ notes: notes, topic: topic, count: count })
     });
 
     const rawText = await response.text();
