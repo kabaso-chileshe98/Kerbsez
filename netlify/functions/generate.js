@@ -5,7 +5,7 @@ exports.handler = async function (event) {
 
   try {
     const body = JSON.parse(event.body || "{}");
-    const notes = (body.notes || "").slice(0, 8000);
+    const notes = (body.notes || "").slice(0, 4000);
     const count = body.count || 5;
     const apiKey = process.env.GROQ_API_KEY;
 
