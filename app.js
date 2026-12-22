@@ -154,7 +154,8 @@ async function handleFileUpload(e) {
 
     extractedText = extractedText.trim();
     if (!extractedText) throw new Error("No readable text found in this file.");
-        window.fullExtractedText = extractedText;
+    window.fullExtractedText = extractedText;
+
     if (extractedText.length > 12000) {
       fileStatus.textContent = "Loaded full document (" + extractedText.length + " characters) from " + file.name + ". Ready!";
       notesBox.value = extractedText.slice(0, 12000);
@@ -162,12 +163,6 @@ async function handleFileUpload(e) {
       fileStatus.textContent = "Successfully extracted text from " + file.name + "!";
       notesBox.value = extractedText;
     }
-      extractedText = extractedText.slice(0, 12000);
-      fileStatus.textContent = "Loaded first 12,000 characters from " + file.name + ". Ready!";
-    } else {
-      fileStatus.textContent = "Successfully extracted text from " + file.name + "!";
-    }
-    notesBox.value = extractedText;
   } catch (err) {
     fileStatus.textContent = "File error: " + err.message;
   }
@@ -176,7 +171,8 @@ async function handleFileUpload(e) {
 async function generateWithAI(e) {
   e.preventDefault();
   let notes = document.getElementById("study-notes").value.trim();
-  const topic = document.getElementById("ai-topic").value.trim();
+  const topicInput = document.getElementById("ai-topic");
+  const topic = topicInput ? topicInput.value.trim() : "";
   const count = document.getElementById("num-questions").value;
   const mode = document.getElementById("deck-mode").value;
   const customDeck = document.getElementById("ai-deck-name").value.trim();
@@ -188,7 +184,6 @@ async function generateWithAI(e) {
     return;
   }
 
-  // If a full PDF was uploaded and a topic is given, jump to where that topic appears
   if (window.fullExtractedText && topic) {
     const idx = window.fullExtractedText.toLowerCase().indexOf(topic.toLowerCase());
     if (idx !== -1) {
@@ -208,23 +203,22 @@ async function generateWithAI(e) {
     });
 
     const rawText = await response.text();
-    if (!rawText) {
-      throw new Error("Empty response from server (Status " + response.status + ")");
-    }
+    if (!rawText) throw new Error("Empty response from server (Status " + response.status + ")");
 
     let data;
     try {
       data = JSON.parse(rawText);
     } catch (parseErr) {
-      throw new Error("Server returned non-JSON (Status " + response.status + "): " + rawText.slice(0, 120));
+      throw new Error("Server returned non-JSON: " + rawText.slice(0, 120));
     }
 
-    if (!response.ok) {
-      throw new Error(data.error || "Failed to generate questions (Status " + response.status + ")");
-    }
+    if (!response.ok) throw new Error(data.error || "Failed to generate questions");
 
     if (customDeck) {
       currentDeckName = customDeck;
+      if (!decks[currentDeckName]) decks[currentDeckName] = [];
+    } else if (topic && !notes) {
+      currentDeckName = topic;
       if (!decks[currentDeckName]) decks[currentDeckName] = [];
     }
 
@@ -241,6 +235,5 @@ async function generateWithAI(e) {
     btn.disabled = false;
   }
 }
-
 
 startQuiz();
