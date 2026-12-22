@@ -11,98 +11,36 @@
     header h1 { margin: 0 0 8px 0; font-size: 26px; }
     header p { margin: 0; opacity: 0.9; }
 
-    /* Deck Bar */
-    .deck-bar {
-      background-color: #222;
-      color: white;
-      padding: 12px 15px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid #444;
-    }
+    .deck-bar { background-color: #222; color: white; padding: 12px 15px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #444; }
     .deck-bar label { font-weight: bold; font-size: 14px; }
-    .deck-bar select {
-      padding: 8px 12px;
-      font-size: 14px;
-      border-radius: 6px;
-      border: none;
-      font-weight: bold;
-      min-width: 180px;
-    }
-    .deck-btn {
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      color: white;
-    }
+    .deck-bar select { padding: 8px 12px; font-size: 14px; border-radius: 6px; border: none; font-weight: bold; min-width: 180px; }
+    .deck-btn { padding: 8px 12px; font-size: 13px; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; color: white; }
     .deck-new { background-color: #28a745; }
-    .deck-new:hover { background-color: #218838; }
     .deck-del { background-color: #dc3545; }
-    .deck-del:hover { background-color: #c82333; }
 
-    .tabs {
-      display: flex;
-      justify-content: center;
-      background-color: #111;
-      gap: 10px;
-      padding: 12px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      background: transparent;
-      color: white;
-      border: 2px solid transparent;
-      padding: 8px 16px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      border-radius: 6px;
-    }
+    .tabs { display: flex; justify-content: center; background-color: #111; gap: 10px; padding: 12px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; color: white; border: 2px solid transparent; padding: 8px 16px; font-size: 15px; font-weight: bold; cursor: pointer; border-radius: 6px; }
     .tab-btn.active { background-color: #990000; border-color: white; }
 
     .container { max-width: 750px; margin: 25px auto; padding: 0 15px 50px 15px; }
     .section { display: none; }
     .section.active { display: block; }
 
-    .flashcard-box {
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      padding: 40px 25px;
-      text-align: center;
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      border-top: 6px solid #990000;
-      transition: transform 0.2s;
-    }
-    .flashcard-box:hover { transform: scale(1.01); }
+    .flashcard-box { background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); padding: 40px 25px; text-align: center; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; border-top: 6px solid #990000; }
     .card-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #990000; font-weight: bold; margin-bottom: 12px; }
     .card-text { font-size: 22px; font-weight: bold; line-height: 1.4; }
     .card-hint { margin-top: 18px; font-size: 13px; color: #666; }
     .card-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
 
     .btn { background-color: #990000; color: white; border: none; padding: 10px 18px; font-size: 15px; font-weight: bold; border-radius: 6px; cursor: pointer; }
-    .btn:hover:not(:disabled) { background-color: #770000; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary { background-color: #333; }
-    .btn-secondary:hover { background-color: #111; }
 
     .quiz-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
     .quiz-progress { font-size: 14px; color: #555; margin-bottom: 10px; font-weight: bold; }
     .quiz-question { font-size: 20px; margin-bottom: 20px; }
     .options-list { display: flex; flex-direction: column; gap: 10px; }
-    .option-btn { text-align: left; padding: 12px 15px; font-size: 16px; background-color: #f8f9fa; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.2s; }
-    .option-btn:hover:not(:disabled) { border-color: #990000; background-color: #fff5f5; }
+    .option-btn { text-align: left; padding: 12px 15px; font-size: 16px; background-color: #f8f9fa; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; }
     .option-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; font-weight: bold; }
     .option-btn.wrong { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
 
@@ -139,7 +77,6 @@
   </div>
 
   <div class="container">
-
     <div id="quiz" class="section active">
       <div class="quiz-card" id="quiz-container"></div>
     </div>
@@ -159,23 +96,19 @@
 
     <div id="ai" class="section">
       <form class="add-form" onsubmit="generateWithAI(event)">
-        <h2 style="margin-top: 0;">&#10024; Generate Questions from Class Notes</h2>
-        <p style="margin: 0; font-size: 14px; color: #555;">Upload a PDF/Word file or paste lecture notes to save a new study deck automatically.</p>
-
-
-                <label>Deck / Subject Name (Optional — creates or updates that deck)</label>
+        <h2 style="margin-top: 0;">&#10024; Generate Questions from Class Notes or Topic</h2>
+        <label>Deck / Subject Name (Optional)</label>
         <input type="text" id="ai-deck-name" placeholder="e.g., Grade 12 Biology" />
 
         <label>Specific Topic to Focus On (Optional)</label>
         <input type="text" id="ai-topic" placeholder="e.g., Osmosis, Chemical Bonding, or Zambian Independence" />
-        <input type="text" id="ai-deck-name" placeholder="e.g., Grade 12 Physics — Momentum" />
 
         <label>How many questions?</label>
         <select id="num-questions">
-          <option value="5">5 Questions</option>
-          <option value="10" selected>10 Questions</option>
-          <option value="12">12 Questions</option>
-          <option value="20">20 Questions</option>
+          <option value="3">3 Questions</option>
+          <option value="5" selected>5 Questions</option>
+          <option value="8">8 Questions</option>
+          <option value="10">10 Questions</option>
         </select>
 
         <label>Save Mode</label>
@@ -187,11 +120,11 @@
         <label>Upload Study Document (.pdf, .docx, or .txt)</label>
         <div class="upload-box">
           <input type="file" id="doc-upload" accept=".pdf,.docx,.txt" onchange="handleFileUpload(event)" />
-          <div id="file-status" style="font-size: 13px; color: #555; margin-top: 5px;">Choose a PDF, Word (.docx), or Text file to extract notes automatically</div>
+          <div id="file-status" style="font-size: 13px; color: #555; margin-top: 5px;">Choose a PDF, Word (.docx), or Text file</div>
         </div>
 
-        <label>Or Paste / Edit Extracted Notes</label>
-        <textarea id="study-notes" rows="7" placeholder="Your uploaded document text will appear here—or paste notes manually..." ></textarea>
+        <label>Or Paste / Edit Extracted Notes (Optional if you entered a Specific Topic)</label>
+        <textarea id="study-notes" rows="6" placeholder="Your uploaded document text will appear here—or leave blank if you typed a Specific Topic above..."></textarea>
 
         <button type="submit" class="btn" id="ai-btn">&#10024; Generate Flashcards &amp; Quiz</button>
         <div class="ai-status" id="ai-status"></div>
@@ -221,8 +154,8 @@
         <button type="submit" class="btn">Save to Current Deck</button>
       </form>
     </div>
-
   </div>
+
   <script src="decks.js"></script>
   <script src="app.js"></script>
 </body>
