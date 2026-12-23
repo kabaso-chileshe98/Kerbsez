@@ -162,5 +162,120 @@
 
   <script src="decks.js"></script>
   <script src="app.js"></script>
+  <!-- 1. PRICING & FOOTER POLICIES (Required for Paddle Domain Approval) -->
+<section id="pricing" style="max-width: 760px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+  <h2 style="text-align: center; margin-bottom: 20px;">Simple Pricing</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+    
+    <!-- Free Plan -->
+    <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #fff;">
+      <h3>Free Study Plan</h3>
+      <p style="font-size: 28px; font-weight: bold; margin: 10px 0;">$0</p>
+      <ul style="line-height: 1.8; padding-left: 18px; color: #475569;">
+        <li>3 AI quiz generations per month</li>
+        <li>Up to 5 questions per generation</li>
+        <li>Short notes &amp; small PDFs (up to 5 pages)</li>
+        <li>Unlimited manual flashcards &amp; quizzes</li>
+      </ul>
+    </div>
+
+    <!-- Pro Plan -->
+    <div style="border: 2px solid #2563eb; border-radius: 12px; padding: 20px; background: #f8fafc;">
+      <h3>30-Day Exam Cram Pass</h3>
+      <p style="font-size: 28px; font-weight: bold; margin: 10px 0;">$7 <span style="font-size: 14px; font-weight: normal; color: #64748b;">/ 30 days</span></p>
+      <ul style="line-height: 1.8; padding-left: 18px; color: #334155;">
+        <li>100 AI quiz generations per month</li>
+        <li>Up to 10+ questions per generation</li>
+        <li>Large PDFs &amp; Word docs (up to 50 pages)</li>
+        <li>Export study decks &amp; quizzes</li>
+      </ul>
+      <button onclick="openProCheckout()" style="width: 100%; margin-top: 12px; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">
+        Get 30-Day Pass — $7
+      </button>
+      <div style="margin-top: 12px; display: flex; gap: 6px;">
+        <input id="proKeyInput" type="text" placeholder="Have a Pro code? Paste here" style="flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
+        <button onclick="saveProCode()" style="padding: 8px 12px; background: #0f172a; color: #fff; border: none; border-radius: 6px; font-size: 13px; cursor: pointer;">Activate</button>
+      </div>
+      <p id="proStatusMsg" style="font-size: 12px; color: #16a34a; margin-top: 6px;"></p>
+    </div>
+
+  </div>
+
+  <!-- Legal Footer Links (Mandatory for Paddle Review) -->
+  <footer style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 13px; color: #64748b;">
+    <a href="#terms" onclick="showPolicy('terms'); return false;" style="margin: 0 10px; color: #2563eb;">Terms of Service</a> |
+    <a href="#privacy" onclick="showPolicy('privacy'); return false;" style="margin: 0 10px; color: #2563eb;">Privacy Policy</a> |
+    <a href="#refund" onclick="showPolicy('refund'); return false;" style="margin: 0 10px; color: #2563eb;">Refund Policy</a>
+    <p style="margin-top: 8px;">© 2026 Kabaso Study Hub. Contact: kabasochileshe98@gmail.com</p>
+  </footer>
+</section>
+
+<!-- Policy Modal -->
+<div id="policyModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; z-index:9999;">
+  <div style="background:#fff; max-width:540px; width:90%; padding:24px; border-radius:12px; max-height:80vh; overflow-y:auto;">
+    <h3 id="policyTitle" style="margin-top:0;"></h3>
+    <p id="policyBody" style="line-height:1.6; color:#334155; font-size:14px;"></p>
+    <button onclick="document.getElementById('policyModal').style.display='none'" style="margin-top:16px; padding:8px 16px; background:#0f172a; color:#fff; border:none; border-radius:6px; cursor:pointer;">Close</button>
+  </div>
+</div>
+
+<!-- 2. PADDLE.JS SDK & CHECKOUT LOGIC -->
+<script src="https://paddle.com"></script>
+<script>
+  Paddle.Initialize({
+    token: 'YOUR_PADDLE_LIVE_TOKEN', // <-- Replace with your live_... token
+    eventCallback: function(event) {
+      if (event.name === 'checkout.completed') {
+        const txnId = event.data.transaction_id;
+        localStorage.setItem('kabaso_pro_key', txnId);
+        document.getElementById('proKeyInput').value = txnId;
+        document.getElementById('proStatusMsg').textContent = 'Pro Pass activated! Save your code: ' + txnId;
+      }
+    }
+  });
+
+  function openProCheckout() {
+    Paddle.Checkout.open({
+      items: [{ priceId: 'pri_01mahge8mmnb22bg05tc78g2j4', quantity: 1 }]
+    });
+  }
+
+  function saveProCode() {
+    const val = document.getElementById('proKeyInput').value.trim();
+    if (!val) return;
+    localStorage.setItem('kabaso_pro_key', val);
+    document.getElementById('proStatusMsg').textContent = 'Pro code saved!';
+  }
+
+  function showPolicy(type) {
+    const policies = {
+      terms: {
+        title: 'Terms of Service',
+        body: 'Kabaso Study Hub provides AI-generated flashcards and practice quizzes for personal educational use. Users are responsible for the study materials they upload. Automated scraping or abuse of the AI generation service is prohibited.'
+      },
+      privacy: {
+        title: 'Privacy Policy',
+        body: 'Uploaded notes and documents are processed solely to generate your flashcards and quiz questions and are not sold to third parties. Payments are securely processed by Paddle as our Merchant of Record.'
+      },
+      refund: {
+        title: 'Refund Policy',
+        body: 'We offer a full refund within 7 days of purchase if you are unsatisfied with the 30-Day Exam Cram Pass and have generated fewer than 5 Pro quizzes. Contact kabasochileshe98@gmail.com with your receipt ID to request a refund.'
+      }
+    };
+    document.getElementById('policyTitle').textContent = policies[type].title;
+    document.getElementById('policyBody').textContent = policies[type].body;
+    document.getElementById('policyModal').style.display = 'flex';
+  }
+
+  // Restore saved code on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('kabaso_pro_key');
+    if (saved) {
+      document.getElementById('proKeyInput').value = saved;
+      document.getElementById('proStatusMsg').textContent = 'Pro Pass active';
+    }
+  });
+</script>
+
 </body>
 </html>
