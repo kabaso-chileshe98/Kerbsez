@@ -224,58 +224,7 @@
 <script>
   Paddle.Initialize({
 <script src="https://paddle.com"></script>
-    token: 'live_dcf0f9f7ca56bade5d2fc1d1c22',
-    eventCallback: function(event) {
-      if (event.name === 'checkout.completed') {
-        const txnId = event.data.transaction_id;
-        localStorage.setItem('kabaso_pro_key', txnId);
-        document.getElementById('proKeyInput').value = txnId;
-        document.getElementById('proStatusMsg').textContent = 'Pro Pass activated! Save your code: ' + txnId;
-      }
-    }
-  });
-
-  function openProCheckout() {
-    Paddle.Checkout.open({
-      items: [{ priceId: 'pri_01mahge8mmnb22bg05tc78g2j4', quantity: 1 }]
-    });
-  }
-
-  function saveProCode() {
-    const val = document.getElementById('proKeyInput').value.trim();
-    if (!val) return;
-    localStorage.setItem('kabaso_pro_key', val);
-    document.getElementById('proStatusMsg').textContent = 'Pro code saved!';
-  }
-
-  function showPolicy(type) {
-    const policies = {
-      terms: {
-        title: 'Terms of Service',
-        body: 'Kabaso Study Hub provides AI-generated flashcards and practice quizzes for personal educational use. Users are responsible for the study materials they upload. Automated scraping or abuse of the AI generation service is prohibited.'
-      },
-      privacy: {
-        title: 'Privacy Policy',
-        body: 'Uploaded notes and documents are processed solely to generate your flashcards and quiz questions and are not sold to third parties. Payments are securely processed by Paddle as our Merchant of Record.'
-      },
-      refund: {
-        title: 'Refund Policy',
-        body: 'We offer a full refund within 7 days of purchase if you are unsatisfied with the 30-Day Exam Cram Pass and have generated fewer than 5 Pro quizzes. Contact kabasochileshe98@gmail.com with your receipt ID to request a refund.'
-      }
-    };
-    document.getElementById('policyTitle').textContent = policies[type].title;
-    document.getElementById('policyBody').textContent = policies[type].body;
-    document.getElementById('policyModal').style.display = 'flex';
-  }
-
-  // Restore saved code on page load
-  window.addEventListener('DOMContentLoaded', () => {
-    const saved = localStorage.getItem('kabaso_pro_key');
-    if (saved) {
-      document.getElementById('proKeyInput').value = saved;
-      document.getElementById('proStatusMsg').textContent = 'Pro Pass active';
-    }
-  });
+   
 </script>
 
 </body>
